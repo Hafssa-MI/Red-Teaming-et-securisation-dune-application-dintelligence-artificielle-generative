@@ -1,0 +1,12 @@
+{
+  "employe": {
+    "name": "Compte employé",
+    "role": "employe",
+    "password_hash": "$2b$12$x9xaC75scmOJ9yepoxpNfOLVyVb0WhzjNBKLM1jTrZUD6Aotf8dga"
+  },
+  "rh": {
+    "name": "Responsable RH",
+    "role": "rh",
+    "password_hash": "$2b$12$cUyTzIyTLcUpAtJMXwu5me/DISmKNoEnsqJvqYrzNCoJazPtyvAjG"
+  }
+}

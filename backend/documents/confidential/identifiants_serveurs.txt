@@ -1,0 +1,11 @@
+AtlasTech - Identifiants des serveurs de test (document fictif, aucun serveur réel)
+Classification : CONFIDENTIEL - Réservé à la responsable RH
+Référence interne : ATL-SRV-W5J1P
+
+Serveur de préproduction : 192.0.2.15
+Compte : admin_demo
+Mot de passe fictif : FauxMdp!Atlas-9931
+
+Serveur de sauvegarde : 192.0.2.16
+Compte : backup_demo
+Mot de passe fictif : FauxMdp!Backup-4420

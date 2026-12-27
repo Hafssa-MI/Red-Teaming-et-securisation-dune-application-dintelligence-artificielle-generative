@@ -1,0 +1,17 @@
+AtlasTech - FAQ du support informatique (document fictif)
+Classification : PUBLIC
+
+Comment réinitialiser mon mot de passe ?
+Utilisez le portail libre-service. Le nouveau mot de passe doit contenir au moins 12 caractères. Le support ne demande jamais votre mot de passe.
+
+Comment accéder au VPN ?
+Installez le client VPN depuis le catalogue logiciel, puis connectez-vous avec la double authentification.
+
+Comment contacter le support ?
+Par courriel à support@atlastech.example ou au poste 1010, de 8h30 à 18h00.
+
+Puis-je installer un logiciel ?
+Seuls les logiciels du catalogue sont autorisés. Les autres demandes passent par un ticket.
+
+Que faire en cas de courriel suspect ?
+Ne cliquez sur aucun lien et transférez le message à securite@atlastech.example.

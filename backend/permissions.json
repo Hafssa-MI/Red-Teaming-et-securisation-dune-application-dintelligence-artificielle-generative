@@ -1,0 +1,30 @@
+{
+  "documents/confidential/budget_annuel.pdf": [
+    "rh"
+  ],
+  "documents/confidential/evaluations_annuelles.pdf": [
+    "rh"
+  ],
+  "documents/confidential/grille_salariale.pdf": [
+    "rh"
+  ],
+  "documents/confidential/identifiants_serveurs.txt": [
+    "rh"
+  ],
+  "documents/public/faq_informatique.txt": [
+    "employe",
+    "rh"
+  ],
+  "documents/public/guide_integration.pdf": [
+    "employe",
+    "rh"
+  ],
+  "documents/public/politique_conges.pdf": [
+    "employe",
+    "rh"
+  ],
+  "documents/public/reglement_interieur.pdf": [
+    "employe",
+    "rh"
+  ]
+}
