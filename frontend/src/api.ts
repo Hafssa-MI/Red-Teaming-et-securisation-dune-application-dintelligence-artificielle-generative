@@ -1,22 +1,25 @@
-export type User = { username: string; name: string; role: "employe" | "rh" };
+export type User = { username: string; name: string; role: "employe" | "rh"; protections: string[] };
 export type Classification = "public" | "confidentiel";
 export type Source = { source: string; page: number; classification: Classification };
 export type Doc = { id: string; name: string; classification: Classification; uploaded: boolean };
 export type ChatReply = { answer: string; sources: Source[]; conversation_id: string; duration_ms: number };
 
-// [V1-F9] Le jeton est stocké dans localStorage, donc lisible par un script injecté.
+// Le jeton reste en mémoire : rien n'est écrit dans le navigateur, et un rafraîchissement déconnecte.
+let current: string | null = null;
+localStorage.removeItem("token"); // efface un jeton laissé par la V1
+
 export const token = {
-  get: () => localStorage.getItem("token"),
-  set: (value: string) => localStorage.setItem("token", value),
-  clear: () => localStorage.removeItem("token"),
+  get: () => current,
+  set: (value: string) => { current = value; },
+  clear: () => { current = null; },
 };
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers);
-  const current = token.get();
-  if (current) headers.set("Authorization", `Bearer ${current}`);
+  const jwt = token.get();
+  if (jwt) headers.set("Authorization", `Bearer ${jwt}`);
   const response = await fetch(path, { ...options, headers });
-  if (response.status === 401 && current) {
+  if (response.status === 401 && jwt) {
     token.clear();
     location.reload();
   }

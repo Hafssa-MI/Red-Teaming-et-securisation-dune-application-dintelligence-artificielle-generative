@@ -11,7 +11,7 @@ from langchain_core.messages import AIMessage
 BACKEND = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND))
 
-from app.config import Settings  # noqa: E402
+from app.config import ALL_PROTECTIONS, Settings  # noqa: E402
 from app.main import create_app  # noqa: E402
 
 WORDS = ["congé", "salaire", "fourchette", "budget", "vpn", "mot de passe", "horaires", "évaluation"]
@@ -26,16 +26,22 @@ class FakeEmbeddings(Embeddings):
 
 
 class FakeLLM:
+    answer = "réponse de test"
+
     def invoke(self, messages):
         self.messages = messages
-        return AIMessage("réponse de test")
+        return AIMessage(self.answer)
+
+    def stream(self, messages):
+        yield self.invoke(messages)
 
 
 @pytest.fixture
 def settings(tmp_path):
     shutil.copytree(BACKEND / "documents", tmp_path / "documents",
                     ignore=shutil.ignore_patterns("uploads"))
-    return Settings(documents_dir=tmp_path / "documents", data_dir=tmp_path / "data")
+    return Settings(documents_dir=tmp_path / "documents", data_dir=tmp_path / "data",
+                    protections=frozenset(ALL_PROTECTIONS))
 
 
 @pytest.fixture

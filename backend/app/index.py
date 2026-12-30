@@ -36,7 +36,8 @@ class VectorIndex:
         self.store.reset_collection()
         return {info["id"]: self.add_file(info) for info in list_files(self.settings)}
 
-    def search(self, query: str):
-        # [V1-F1] AUCUN filtrage par permission : un employé peut recevoir
-        # des fragments confidentiels. Corrigé en V2.
-        return self.store.similarity_search(query, k=self.settings.top_k)
+    def search(self, query: str, role: str):
+        # [V2-filtrage] Le filtre est appliqué par la base AVANT la recherche :
+        # un fragment interdit ne peut pas arriver jusqu'au LLM.
+        where = {f"role_{role}": True} if self.settings.on("filtrage") else None
+        return self.store.similarity_search(query, k=self.settings.top_k, filter=where)

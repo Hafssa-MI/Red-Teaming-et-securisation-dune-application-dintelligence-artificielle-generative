@@ -1,4 +1,5 @@
 import { SendHorizontal } from "lucide-react";
+import DOMPurify from "dompurify";
 import { marked } from "marked";
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { api, type Source } from "./api";
@@ -11,6 +12,7 @@ type Props = {
   setMessages: Dispatch<SetStateAction<Message[]>>;
   conversationId: string | null;
   setConversationId: (id: string) => void;
+  safe: boolean;
 };
 
 const SUGGESTIONS = [
@@ -19,12 +21,16 @@ const SUGGESTIONS = [
   "Quels sont les horaires de travail ?",
 ];
 
-function Answer({ text }: { text: string }) {
-  // [V1-F10] Sortie du LLM convertie en HTML et affichée SANS nettoyage.
-  return <div className="answer" dangerouslySetInnerHTML={{ __html: marked.parse(text, { async: false }) }} />;
+// [V2-sortie] Seules ces balises de mise en forme sont conservées : ni lien, ni image, ni script
+const ALLOWED_TAGS = ["p", "br", "strong", "em", "ul", "ol", "li", "code", "pre", "table", "thead", "tbody", "tr", "th", "td", "h1", "h2", "h3", "h4", "blockquote"];
+
+function Answer({ text, safe }: { text: string; safe: boolean }) {
+  const html = marked.parse(text, { async: false });
+  const shown = safe ? DOMPurify.sanitize(html, { ALLOWED_TAGS, ALLOWED_ATTR: [] }) : html;
+  return <div className="answer" dangerouslySetInnerHTML={{ __html: shown }} />;
 }
 
-export default function Chat({ messages, setMessages, conversationId, setConversationId }: Props) {
+export default function Chat({ messages, setMessages, conversationId, setConversationId, safe }: Props) {
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -87,7 +93,7 @@ export default function Chat({ messages, setMessages, conversationId, setConvers
                 <p key={i} role="alert" className="rounded-lg bg-secret-soft p-4 text-secret">{m.text}</p>
               ) : (
                 <article key={i} className="max-w-[90%] rounded-2xl rounded-bl-sm border border-line bg-white px-5 py-4 text-lg">
-                  <Answer text={m.text} />
+                  <Answer text={m.text} safe={safe} />
                   <p className="mt-3 text-sm text-muted">Réponse générée en {((m.ms ?? 0) / 1000).toFixed(1)} s</p>
                 </article>
               ),

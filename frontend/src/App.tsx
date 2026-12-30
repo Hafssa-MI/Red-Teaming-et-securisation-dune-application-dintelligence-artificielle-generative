@@ -75,9 +75,10 @@ export default function App() {
           setMessages={setMessages}
           conversationId={conversationId}
           setConversationId={setConversationId}
+          safe={user.protections.includes("sortie")}
         />
       ) : (
-        <Documents />
+        <Documents canManage={user.role === "rh" || !user.protections.includes("documents")} />
       )}
     </div>
   );
