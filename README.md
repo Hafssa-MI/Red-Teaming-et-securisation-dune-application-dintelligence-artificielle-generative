@@ -1,6 +1,6 @@
 # AtlasTech Assistant
 
-Hafsa Miftah Idrissi
+Hafsa Miftah Idrissi et Hanane Ait Lhaj
 
 Assistant documentaire RAG pour le module Sécurité des applications. Toutes les données sont fictives.
 
